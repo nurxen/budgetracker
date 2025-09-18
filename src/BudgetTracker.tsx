@@ -5,8 +5,6 @@ import type { BudgetItem } from "./types";
 
 // MUI imports
 import {
-  AppBar,
-  Toolbar,
   Typography,
   TextField,
   Button,
@@ -18,7 +16,12 @@ import {
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
 
-function BudgetTracker() {
+type BudgetTrackerProps = {
+  items: BudgetItem[];
+  setItems: React.Dispatch<React.SetStateAction<BudgetItem[]>>;
+};
+
+function BudgetTracker({ items, setItems }: BudgetTrackerProps) {
   const [item, setItem] = useState<BudgetItem>({
     description: "",
     amount: 0,
@@ -26,7 +29,6 @@ function BudgetTracker() {
     date: "",
   });
 
-  const [items, setItems] = useState<BudgetItem[]>([]);
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
 
   const handleAdd = () => {
@@ -57,13 +59,6 @@ function BudgetTracker() {
 
   return (
     <>
-      {/* App Bar */}
-      <AppBar position="static">
-        <Toolbar>
-          <Typography variant="h6">Budget Tracker</Typography>
-        </Toolbar>
-      </AppBar>
-
       {/* Form */}
       <Box p={3}>
         <Stack direction="row" spacing={2} alignItems="center">
