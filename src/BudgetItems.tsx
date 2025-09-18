@@ -1,4 +1,3 @@
-// src/BudgetItems.tsx
 import type { BudgetItem } from "./types";
 
 type BudgetItemsProps = {
