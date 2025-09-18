@@ -1,3 +1,4 @@
+// src/BudgetTracker.tsx
 import { useState } from "react";
 import BudgetItems from "./BudgetItems";
 import type { BudgetItem } from "./types";
@@ -44,13 +45,12 @@ function BudgetTracker() {
 
     setItems([...items, newItem]);
 
-    // Reset form
     setItem({ description: "", amount: 0, type: "Income", date: "" });
     setSelectedDate(null);
   };
 
-  const handleDelete = (row: number) => {
-    setItems(items.filter((_, index) => index !== row));
+  const handleDelete = (rowId: number) => {
+    setItems(items.filter((_, index) => index !== rowId));
   };
 
   const totalBalance = items.reduce((sum, curr) => sum + curr.amount, 0);
@@ -105,7 +105,7 @@ function BudgetTracker() {
         <Typography variant="h6">Current Balance: {totalBalance}</Typography>
       </Box>
 
-      {/* Table */}
+      {/* DataGrid Table */}
       <Box p={3}>
         <BudgetItems items={items} handleDelete={handleDelete} />
       </Box>
